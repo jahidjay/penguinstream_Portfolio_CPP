@@ -1,4 +1,5 @@
 #include "LauncherWindow.h"
+#include "VulkanRenderer.h"  // ← ADD THIS LINE
 #include <iostream>
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
@@ -220,74 +221,18 @@ void LauncherWindow::RenderUI()
     /**
      * EXPLANATION: ImGui UI Rendering
      * 
-     * This is where you build the launcher UI
-     * ImGui works immediately-mode style:
-     * - Call functions to set up UI
-     * - ImGui returns user interactions
-     * 
-     * Layout:
-     * - Menu bar at top
-     * - Search bar
-     * - Application grid/list
-     * - Favorites sidebar
+     * Simple window displaying "Jahid"
+     * Start here and build out the UI as needed.
      */
 
-    // Demo window (for testing)
-    bool show_demo = true;
-    ImGui::ShowDemoWindow(&show_demo);
+    // Main window
+    ImGui::SetNextWindowPos(ImVec2(100, 100), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSize(ImVec2(400, 300), ImGuiCond_FirstUseEver);
 
-    // Main launcher window
-    ImGui::SetNextWindowPos(ImVec2(0, 0), ImGuiCond_FirstUseEver);
-    ImGui::SetNextWindowSize(ImVec2(1280, 720), ImGuiCond_FirstUseEver);
+    ImGui::Begin("My Window", nullptr);
 
-    ImGui::Begin("Nimralummah Launcher", nullptr, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize);
-
-    // Title
-    ImGui::Text("Jahid Window");
-    ImGui::SameLine();
-    if (ImGui::Button("Scan Applications"))
-    {
-        applications_ =  ApplicationManager::ScanApplications();
-        std::cout << "Scanned and found " << applications_.size() << " applications" << std::endl;
-    }
-
-    ImGui::Separator();
-
-    // Search bar
-    static char search_buffer[256] = {};
-    ImGui::InputTextWithHint("##search", "Search applications...", search_buffer, IM_ARRAYSIZE(search_buffer));
-
-    ImGui::Separator();
-
-    // Applications list
-    ImGui::Text("Applications (%zu loaded)", applications_.size());
-    
-    if (ImGui::BeginTable("##apps_table", 3, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg))
-    {
-        ImGui::TableSetupColumn("Name");
-        ImGui::TableSetupColumn("Path");
-        ImGui::TableSetupColumn("Action");
-        ImGui::TableHeadersRow();
-
-        for (auto& app : applications_)
-        {
-            ImGui::TableNextRow();
-            ImGui::TableNextColumn();
-            ImGui::Text("%s", app.name.c_str());
-            ImGui::TableNextColumn();
-            ImGui::TextWrapped("%s", app.executable_path.c_str());
-            ImGui::TableNextColumn();
-            
-            std::string button_id = "Launch##" + app.name;
-            if (ImGui::Button(button_id.c_str()))
-            {
-                ApplicationManager::LaunchApplication(app.executable_path);
-                ApplicationManager::UpdateLastLaunched(app);
-            }
-        }
-
-        ImGui::EndTable();
-    }
+    // Display "Jahid"
+    ImGui::Text("Jahid");
 
     ImGui::End();
 }

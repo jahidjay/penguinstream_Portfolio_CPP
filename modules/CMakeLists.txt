@@ -1,2 +1,0 @@
-add_subdirectory(cli_framework)
-add_subdirectory(job_system)

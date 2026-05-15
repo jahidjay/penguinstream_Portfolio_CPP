@@ -1,3 +1,0 @@
-add_subdirectory(simulation)
-add_subdirectory(task_runner)
-add_subdirectory(launcher)

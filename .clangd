@@ -1,0 +1,26 @@
+CompileFlags:
+  Add:
+    # GLFW include path
+    -I${workspaceFolder}/cpp-systems-portfolio/vendor/glfw/include
+    
+    # ImGui include path  
+    -I${workspaceFolder}/cpp-systems-portfolio/vendor/imgui
+    -I${workspaceFolder}/cpp-systems-portfolio/vendor/imgui/backends
+    
+    # Vulkan include path (system default)
+    
+    # Project source paths
+    -I${workspaceFolder}/cpp-systems-portfolio/apps/launcher
+    -I${workspaceFolder}/cpp-systems-portfolio/apps/launcher/src
+    -I${workspaceFolder}/cpp-systems-portfolio/apps/launcher/src/UI
+    -I${workspaceFolder}/cpp-systems-portfolio/apps/launcher/src/Core
+    -I${workspaceFolder}/cpp-systems-portfolio/apps/launcher/src/Models
+
+Diagnostics:
+  ClangTidy: false
+  Suppress:
+    - "-Wunknown-warning-option"
+
+Completion:
+  IncludeMacros: true
+  IncludeInsertionDirFilter: "*"
