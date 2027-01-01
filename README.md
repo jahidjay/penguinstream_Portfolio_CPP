@@ -20,6 +20,7 @@ This project showcases:
 - `apps/`: Executable applications (simulation, task_runner)
 - `tests/`: Unit tests
 - `scripts/`: Build and run scripts
+- `unreal_plugins/`: Unreal Engine 5 C++ plugins (built with Unreal, not CMake). See [unreal_plugins/README.md](unreal_plugins/README.md)
 
 ## Build Instructions
 

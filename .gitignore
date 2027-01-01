@@ -5,3 +5,7 @@ build/
 *.log
 .DS_Store
 Thumbs.db
+# Unreal Engine build output (plugins are built per engine version)
+unreal_plugins/**/Binaries/
+unreal_plugins/**/Intermediate/
+unreal_plugins/**/Saved/
